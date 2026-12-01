@@ -630,10 +630,7 @@
           <label for="convFrom">Unidad de origen</label>
           <select id="convFrom" onchange="runConversion()">
             <option value="km" selected>km (kilómetro)</option>
-            <option value="hm">hm (hectómetro)</option>
-            <option value="dam">dam (decámetro)</option>
             <option value="m">m (metro)</option>
-            <option value="dm">dm (decímetro)</option>
             <option value="cm">cm (centímetro)</option>
             <option value="mm">mm (milímetro)</option>
           </select>
@@ -642,10 +639,7 @@
           <label for="convTo">Unidad de destino</label>
           <select id="convTo" onchange="runConversion()">
             <option value="km">km (kilómetro)</option>
-            <option value="hm">hm (hectómetro)</option>
-            <option value="dam">dam (decámetro)</option>
             <option value="m" selected>m (metro)</option>
-            <option value="dm">dm (decímetro)</option>
             <option value="cm">cm (centímetro)</option>
             <option value="mm">mm (milímetro)</option>
           </select>
@@ -687,6 +681,7 @@
     };
 
     const unitOrder = ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
+    const commonUnits = ['km', 'm', 'cm', 'mm'];
 
     let correctAnswer = 0;
     let currentData = {};
@@ -718,11 +713,10 @@
       const sosBox = document.getElementById('sosBox');
       sosBox.style.display = 'none';
 
-      const units = ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
-      const from = units[Math.floor(Math.random() * units.length)];
-      let to = units[Math.floor(Math.random() * units.length)];
+      const from = commonUnits[Math.floor(Math.random() * commonUnits.length)];
+      let to = commonUnits[Math.floor(Math.random() * commonUnits.length)];
       while (to === from) {
-        to = units[Math.floor(Math.random() * units.length)];
+        to = commonUnits[Math.floor(Math.random() * commonUnits.length)];
       }
 
       const values = [1, 2, 4, 5, 8, 10, 15, 25, 40, 50, 120, 250, 500];
